@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        sonarRunner 'SonarScanner'
-    }
-
     stages {
 
         stage('Checkout') {
@@ -32,15 +28,20 @@ pipeline {
             steps {
                 echo 'Analizando código con SonarQube'
 
-                withSonarQubeEnv('SonarQube') {
-                    sh '''
-                      $SONAR_SCANNER_HOME/bin/sonar-scanner \
-                      -Dsonar.projectKey=account-service-api \
-                      -Dsonar.projectName=account-service-api \
-                      -Dsonar.sources=src/main/java \
-                      -Dsonar.tests=src/test/java \
-                      -Dsonar.java.binaries=target
-                    '''
+                script {
+                    // 🔹 Jenkins obtiene la ruta real del scanner
+                    def scannerHome = tool 'SonarScanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh """
+                          ${scannerHome}/bin/sonar-scanner \
+                          -Dsonar.projectKey=account-service-api \
+                          -Dsonar.projectName=account-service-api \
+                          -Dsonar.sources=src/main/java \
+                          -Dsonar.tests=src/test/java \
+                          -Dsonar.java.binaries=target
+                        """
+                    }
                 }
             }
         }
