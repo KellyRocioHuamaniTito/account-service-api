@@ -1,26 +1,12 @@
 package com.banco.demo.bankingapi.controller; 
-// "Paquete" donde vive esta clase. Es como su carpeta lógica.
 
 import com.banco.demo.bankingapi.dto.CreateAccountRequest; 
-// Importa el DTO que se usa cuando se crea una cuenta (viene de dto/CreateAccountRequest.java)
-
 import com.banco.demo.bankingapi.dto.TransferRequest; 
-// Importa el DTO que se usa para transferencias (viene de dto/TransferRequest.java)
-
 import com.banco.demo.bankingapi.entity.Account; 
-// Importa la entidad Account (viene de entity/Account.java) que representa una tabla en BD
-
 import com.banco.demo.bankingapi.service.AccountService; 
-// Importa el servicio donde está la lógica (viene de service/AccountService.java)
-
 import org.springframework.web.bind.annotation.*; 
-// Importa anotaciones de Spring para controllers: @RestController, @GetMapping, etc.
-
 import org.springframework.http.ResponseEntity; 
-// Importa ResponseEntity para devolver respuestas HTTP más controladas (código + body)
-
 import javax.validation.Valid; 
-// Importa @Valid para que Spring valide los DTOs según sus anotaciones (@NotBlank, etc.)
 
 @RestController 
 // Le dice a Spring: esta clase es un controlador REST (recibe requests y responde JSON)
