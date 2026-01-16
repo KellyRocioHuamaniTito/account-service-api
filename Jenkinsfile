@@ -11,21 +11,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compilando el proyecto'
-                sh 'mvn clean compile'
+                sh './mvnw clean compile'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Ejecutando pruebas'
-                sh 'mvn test'
+                sh 'mvnw test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Empaquetando aplicación'
-                sh 'mvn package'
+                sh 'mvnw package'
             }
         }
     }
