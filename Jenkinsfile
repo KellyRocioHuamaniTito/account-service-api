@@ -62,22 +62,20 @@ pipeline {
                 sh './mvnw package'
             }
         }
-    // ========================
+        // ========================
         // ETAPA 5: SONARQUBE
         // ========================
         stage('SonarQube Analysis') {
             steps {
                 echo 'Analizando código con SonarQube'
 
-                // ⚠️ El nombre 'SonarQube' DEBE coincidir
-                // con el Name que configuraste en:
-                // Manage Jenkins → System → SonarQube servers
                 withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar'
+                    sh './mvnw clean verify sonar:sonar'
                 }
             }
         }
+
     }
-}
+
     
 
