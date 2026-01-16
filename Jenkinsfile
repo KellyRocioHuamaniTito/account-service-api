@@ -62,18 +62,5 @@ pipeline {
                 sh './mvnw package'
             }
         }
-
-                // ========================
-        // ETAPA 5: SONARQUBE
-        // ========================
-        stage('SonarQube Analysis') {
-            steps {
-                echo 'Analizando código con SonarQube'
-
-                withSonarQubeEnv('SonarQube') {
-                    sh './mvnw sonar:sonar'
-                }
-            }
-        }
     }
 }
