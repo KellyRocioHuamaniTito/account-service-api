@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        sonarQubeScanner 'SonarScanner'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -30,7 +34,7 @@ pipeline {
 
                 withSonarQubeEnv('SonarQube') {
                     sh '''
-                      sonar-scanner \
+                      $SONAR_SCANNER_HOME/bin/sonar-scanner \
                       -Dsonar.projectKey=account-service-api \
                       -Dsonar.projectName=account-service-api \
                       -Dsonar.sources=src/main/java \
