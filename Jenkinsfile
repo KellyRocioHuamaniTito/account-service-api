@@ -11,6 +11,7 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compilando el proyecto'
+                sh 'chmod +x mvnw'
                 sh './mvnw clean compile'
             }
         }
@@ -18,14 +19,14 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Ejecutando pruebas'
-                sh 'mvnw test'
+                sh './mvnw test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Empaquetando aplicación'
-                sh 'mvnw package'
+                sh './mvnw package'
             }
         }
     }
