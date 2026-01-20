@@ -79,7 +79,7 @@ public class AccountController {
         // 3) actualiza balances
         // 4) guarda cambios en BD
 
-        return ResponseEntity.ok("Transferencia realizada correctamente");
+        return ResponseEntity.ok("Transferencia realizada correctamente - prueba");
         // Devuelve HTTP 200 + el mensaje en el body
     }
 }
