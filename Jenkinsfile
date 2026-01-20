@@ -51,6 +51,16 @@ pipeline {
             }
         }
 
+        // 🔒 BLOQUEO DE SEGURIDAD
+        stage('Quality Gate') {
+            steps {
+                echo 'Esperando resultado del Quality Gate de SonarQube'
+                timeout(time: 2, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 echo 'Empaquetando aplicación'
@@ -64,7 +74,6 @@ pipeline {
 
                 sshagent(credentials: ['ec2-ssh-key']) {
 
-                    // 1️⃣ Backup si existe app.jar
                     sh """
                       ssh -o StrictHostKeyChecking=no ${EC2_USER}@${EC2_HOST} '
                         if [ -f ${APP_DIR}/${JAR_NAME} ]; then
@@ -73,7 +82,6 @@ pipeline {
                       '
                     """
 
-                    // 2️⃣ Tomar el JAR real y copiarlo como app.jar
                     sh """
                       JAR_FILE=\$(ls target/*.jar | head -n 1)
                       echo "Usando JAR: \$JAR_FILE"
@@ -82,7 +90,6 @@ pipeline {
                       ${EC2_USER}@${EC2_HOST}:${APP_DIR}/${JAR_NAME}
                     """
 
-                    // 3️⃣ Reiniciar el servicio
                     sh """
                       ssh -o StrictHostKeyChecking=no ${EC2_USER}@${EC2_HOST} '
                         sudo systemctl restart miapp &&
