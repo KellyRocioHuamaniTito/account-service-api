@@ -1,4 +1,5 @@
 package com.banco.demo.bankingapi.entity;
+
 import javax.annotation.Generated;
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -21,7 +22,6 @@ public class Account {
     private String accountNumber;
 
     private BigDecimal balance;
-    // Se usa BigDecimal porque es seguro y preciso para operaciones financieras
 
     public Account() {
     }
