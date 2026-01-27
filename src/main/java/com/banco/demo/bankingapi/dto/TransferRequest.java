@@ -1,9 +1,9 @@
-package com.banco.demo.bankingapi.dto; // Paquete DTO
+package com.banco.demo.bankingapi.dto;
 
-import javax.validation.constraints.NotBlank; // No vacío
-import javax.validation.constraints.NotNull; // No null
-import javax.validation.constraints.Positive; // Debe ser > 0
-import java.math.BigDecimal; // Dinero
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Positive; 
+import java.math.BigDecimal; 
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,14 +11,14 @@ import lombok.Setter;
 @Setter
 public class TransferRequest {
 
-    @NotBlank // No vacío
-    private String fromAccount; // Cuenta origen
+    @NotBlank
+    private String fromAccount; 
 
-    @NotBlank // No vacío
-    private String toAccount; // Cuenta destino
+    @NotBlank 
+    private String toAccount; 
 
-    @NotNull // No null
-    @Positive // Mayor que 0
-    private BigDecimal amount; // Monto a transferir
+    @NotNull 
+    @Positive 
+    private BigDecimal amount;
 
 }

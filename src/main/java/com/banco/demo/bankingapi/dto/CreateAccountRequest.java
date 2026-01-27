@@ -1,26 +1,24 @@
-package com.banco.demo.bankingapi.dto; // Paquete DTO (objetos para request/response)
+package com.banco.demo.bankingapi.dto; 
 
-import javax.validation.constraints.NotBlank; // Valida que no sea vacío
-import javax.validation.constraints.NotNull; // Valida que no sea null
-import javax.validation.constraints.PositiveOrZero; // Valida >= 0
-import java.math.BigDecimal; // Tipo seguro para dinero
+import javax.validation.constraints.NotBlank; 
+import javax.validation.constraints.NotNull; 
+import javax.validation.constraints.PositiveOrZero; 
+import java.math.BigDecimal; 
 
 public class CreateAccountRequest {
 
-    @NotBlank // No permite null ni ""
-    private String accountNumber; // Número de cuenta del request
+    @NotBlank 
+    private String accountNumber; 
 
-    @NotNull // No permite null
-    @PositiveOrZero // Debe ser 0 o mayor
-    private BigDecimal initialBalance; // Saldo inicial
+    @NotNull 
+    @PositiveOrZero 
+    private BigDecimal initialBalance; 
 
     public String getAccountNumber() {
-        // Getter
         return accountNumber;
     }
 
     public BigDecimal getInitialBalance() {
-        // Getter
         return initialBalance;
     }
 }

@@ -22,7 +22,6 @@ public class AccountService {
         this.repository = repository;
     }
 
-    // Crear cuenta
     public Account createAccount(String accountNumber, BigDecimal initialBalance) {
         log.info("Creando cuenta: accountNumber={}, initialBalance={}", accountNumber, initialBalance);
 
@@ -34,7 +33,6 @@ public class AccountService {
         return saved;
     }
 
-    // Buscar cuenta
 
     public Account getAccount(String accountNumber) {
         log.info("Buscando cuenta: {}", accountNumber);
@@ -46,7 +44,6 @@ public class AccountService {
                 });
     }
 
-    // Transferencia
     @Transactional
     public void transfer(TransferRequest request) {
         log.info("Transfer solicitada: from={}, to={}, amount={}",

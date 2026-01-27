@@ -1,11 +1,11 @@
-package com.banco.demo.bankingapi.repository; // Paquete repository (acceso a datos)
+package com.banco.demo.bankingapi.repository; 
 
-import com.banco.demo.bankingapi.entity.Account; // Importa la entidad Account
-import org.springframework.data.jpa.repository.JpaRepository; // Repositorio JPA
-import java.util.Optional; // Optional para manejar null sin NPE
+import com.banco.demo.bankingapi.entity.Account; 
+import org.springframework.data.jpa.repository.JpaRepository; 
+import java.util.Optional; 
 
 
-/*El método save() no está definido en mi repository porque lo heredo de JpaRepository. Spring Data JPA genera 
+/*El método save() no está definido en el repository porque se hereda de JpaRepository. Spring Data JPA genera 
 automáticamente la implementación usando Hibernate, lo que me permite persistir entidades sin escribir SQL. 
 
 JpaRepository
@@ -28,6 +28,5 @@ findByAccountNumberAndBalance
 
 */
 public interface AccountRepository extends JpaRepository<Account, Long> {
-    // Método para buscar una cuenta por número de cuenta
     Optional<Account> findByAccountNumber(String accountNumber);
 }
