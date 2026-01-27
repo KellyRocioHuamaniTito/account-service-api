@@ -23,8 +23,6 @@ AccountNumber → atributo EXACTO de la entidad Account
 findByAccountNumber
 existsByAccountNumber
 deleteByAccountNumber
-findByBalanceGreaterThan
-findByAccountNumberAndBalance
 
 */
 public interface AccountRepository extends JpaRepository<Account, Long> {
